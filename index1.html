@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Año Nuevo 2026</title>
+    <link rel="stylesheet" href="style12.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="container">
+        <h1 class="titulo-principal">Cuenta Regresiva</h1>
+        <p id="frase-mantenimiento" class="frase-oro"></p>
+
+        <div class="reloj-grande">
+            <span id="big-days">00</span> : <span id="big-hours">00</span>
+        </div>
+
+        <div class="grid-contador">
+            <div class="item"><span>Días</span><p id="dias">00</p></div>
+            <div class="item"><span>Horas</span><p id="horas">00</p></div>
+            <div class="item"><span>Min</span><p id="minutos">00</p></div>
+            <div class="item"><span>Seg</span><p id="segundos">00</p></div>
+        </div>
+
+        <div class="cofre-wrap">
+            <div class="luz-fondo"></div>
+            <img src="cofe.png" class="img-cofre" alt="Cofre de Año Nuevo">
+        </div>
+
+        <button class="btn-entrar" onclick="intentarEntrar()">ENTRAR</button>
+        <p id="error" class="msg-error"></p>
+    </div>
+
+    <audio id="musica" loop>
+        <source src="https://www.chosic.com/wp-content/uploads/2021/04/Warm-and-Happy-New-Year.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script1.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+:root {
+    --oro: #ffd700;
+    --rojo-oscuro: #4a0000;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh; /* Cambiado a min-height para evitar cortes en pantallas pequeñas */
+    background: radial-gradient(ellipse at bottom, #2b0303 0%, #000000 100%);
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden; /* Permite scroll vertical si el contenido es mucho, pero no horizontal */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Animación de Estrellas/Nieve */
+.stars {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+    animation: moveStars 100s linear infinite;
+    z-index: -1;
+}
+
+@keyframes moveStars {
+    from { background-position: 0 0; }
+    to { background-position: 0 -10000px; }
+}
+
+/* Contenedor Adaptable */
+.container { 
+    text-align: center; 
+    z-index: 10; 
+    padding: 20px; 
+    width: 100%; /* Ocupa todo el ancho disponible */
+    max-width: 600px;
+}
+
+/* Títulos con tamaño fluido */
+.titulo-principal { 
+    font-size: clamp(1.8rem, 8vw, 2.5rem); /* Se encoge en móviles */
+    letter-spacing: 2px; 
+    margin-bottom: 5px; 
+}
+
+.frase-oro { 
+    color: var(--oro); 
+    font-style: italic; 
+    min-height: 24px; 
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+    font-size: clamp(0.9rem, 4vw, 1.1rem);
+}
+
+/* Reloj Principal Adaptable */
+.reloj-grande { 
+    font-size: clamp(3.5rem, 15vw, 6rem); /* Mucho más grande en PC, pequeño en celular */
+    font-weight: bold; 
+    text-shadow: 0 0 20px #fff; 
+    margin: 15px 0; 
+}
+
+/* Grid del contador mejorado */
+.grid-contador { 
+    display: flex; 
+    gap: 10px; 
+    justify-content: center; 
+    flex-wrap: wrap; /* Si no cabe, los cuadritos bajan */
+}
+
+.item { 
+    background: rgba(255, 255, 255, 0.1); 
+    border: 1px solid var(--oro); 
+    padding: 10px; 
+    border-radius: 8px; 
+    width: 75px; /* Tamaño base */
+}
+
+.item span { font-size: 0.7rem; text-transform: uppercase; display: block; }
+.item p { font-size: 1.4rem; margin: 5px 0 0; font-weight: bold; }
+
+/* Cofre responsivo */
+.cofre-wrap { 
+    position: relative; 
+    margin: 30px auto; 
+    width: 50%; /* Ocupa la mitad del contenedor */
+    max-width: 200px; /* Pero no más de 200px */
+    min-width: 150px;
+    transition: transform 0.3s; 
+}
+
+.img-cofre { 
+    width: 100%; 
+    height: auto;
+    filter: drop-shadow(0 0 20px var(--oro)); 
+    animation: float 3s ease-in-out infinite; 
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Botón adaptable */
+.btn-entrar {
+    background: var(--oro); 
+    border: none; 
+    padding: 15px 10%; /* Padding lateral basado en porcentaje */
+    width: 80%; /* Ancho casi total en celular */
+    max-width: 300px;
+    font-size: 1.2rem; 
+    font-weight: bold;
+    cursor: pointer; 
+    border-radius: 50px; 
+    transition: 0.3s;
+}
+
+.btn-entrar:hover { transform: scale(1.05); box-shadow: 0 0 30px var(--oro); }
+
+.msg-error { color: #ff4d4d; margin-top: 15px; display: none; padding: 0 10px; }
+
+/* Estilos para la carta (Responsive) */
+.carta-container {
+    background: #fdf5e6; 
+    color: #333; 
+    padding: clamp(20px, 5vw, 40px); 
+    border-radius: 5px;
+    width: 90%; /* Se adapta al ancho del móvil */
+    max-width: 500px; 
+    line-height: 1.6; 
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+    border: 10px solid #fff;
+    transform: rotate(-1deg);
+    margin: 20px auto; /* Centrado vertical si hay scroll */
+}
+
+/* Ajustes específicos para pantallas muy pequeñas */
+@media (max-width: 400px) {
+    .item { width: 65px; padding: 5px; }
+    .item p { font-size: 1.1rem; }
+    .reloj-grande { margin: 10px 0; }
+}
